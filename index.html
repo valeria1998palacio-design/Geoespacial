@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Departamentos – Mapa Interactivo</title>
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0e0e0e;
+            color: white;
+        }
+
+        #map {
+            width: 100%;
+            height: 90vh;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .card {
+            background: #1a1a1a;
+            padding: 12px;
+            margin: 10px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #000;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 0;
+            padding: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Mapa Interactivo de Departamentos</h2>
+</div>
+
+<div id="map"></div>
+
+<script>
+    // Inicializar mapa
+    var map = L.map("map").setView([4.5, -74], 5.8);
+
+    // Capa base
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 18
+    }).addTo(map);
+
+    // Datos con latitud y longitud corregidas
+    var departamentos = [
+        ["Amazonas",  -3.7,  -70.0],
+        ["Antioquia", 6.2518, -75.5636],
+        ["Arauca", 7.090, -70.761],
+        ["Atlántico", 10.96, -74.8],
+        ["Bolívar", 8.670, -74.030],
+        ["Boyacá", 5.544, -73.362],
+        ["Caldas", 5.298, -75.247],
+        ["Caquetá", 1.613, -75.613],
+        ["Casanare", 5.758, -71.572],
+        ["Cauca", 2.456, -76.616],
+        ["César", 9.337, -73.653],
+        ["Chocó", 5.694, -76.649],
+        ["Córdoba", 8.75, -75.88],
+        ["Cundinamarca", 4.85, -74.06],
+        ["Guainía", 2.57, -68.83],
+        ["Guaviare", 2.57, -72.64],
+        ["Huila", 2.93, -75.29],
+        ["La Guajira", 11.54, -72.91],
+        ["Magdalena", 10.3, -74.2],
+        ["Meta", 4.15, -73.63],
+        ["Nariño", 1.21, -77.28],
+        ["Norte de Santander", 7.946, -72.898],
+        ["Putumayo", 0.45, -76.61],
+        ["Quindío", 4.461, -75.67],
+        ["Risaralda", 4.814, -75.69],
+        ["San Andrés", 12.584, -81.706],
+        ["Santander", 7.13, -73.13],
+        ["Sucre", 9.304, -75.397],
+        ["Tolima", 4.4, -75.2],
+        ["Valle del Cauca", 3.45, -76.5],
+        ["Vaupés", 0.65, -70.23],
+        ["Vichada", 5.7, -69.3]
+    ];
+
+    // Crear marcadores
+    departamentos.forEach(function(dep) {
+        var nombre = dep[0];
+        var lat = dep[1];
+        var lon = dep[2];
+
+        // Marcador
+        L.marker([lat, lon]).addTo(map)
+            .bindPopup(
+                "<b>" + nombre + "</b><br>" +
+                "Latitud: " + lat + "<br>" +
+                "Longitud: " + lon
+            );
+    });
+</script>
+
+</body>
+</html>
